@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nguyen Manh Dat</title>
+<meta name="description" content="Nguyen Manh Dat — DevSecOps & Security Analyst. Secure CI/CD, GitOps on Kubernetes, SIEM and threat detection.">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..800&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: night-shift ops console on a dotted grid. The DevSecOps loop is the hero;
+   indigo (dev side) blends into coral (ops side) and that gradient is the only accent.
+   Single committed dark look. */
+:root{
+  --bg:#0a0d16; --dot:#1b2133; --surface:#111625; --surface-2:#161c2e; --line:#212943;
+  --ink:#e7eaf3; --muted:#8a93ab; --dim:#5d6680;
+  --dev:#6f84f7; --mid:#a68bd0; --ops:#f27c50;
+  --pass:#4cc38a; --high:#f2a14a; --crit:#ff6b73;
+  --grad:linear-gradient(90deg,var(--dev),var(--mid) 50%,var(--ops));
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --lane-ink:#0b0f1c;
+  --on-grad:#0a0d16;
+  --glass:rgba(10,13,22,.5);
+  --glass-border:rgba(231,234,243,.25);
+  --body-strong:#c7cde0;
+  --card-shadow:0 30px 60px -30px rgba(0,0,0,.9);
+  --header-bg:color-mix(in srgb,var(--bg) 82%,transparent);
+  --primary-shadow:0 8px 30px -10px var(--ops);
+  --primary-shadow-hover:0 12px 36px -8px var(--ops);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#ffffff; --dot:#e5e7eb; --surface:#ffffff; --surface-2:#fafafa; --line:#eaeaea;
+    --ink:#0a0d16; --muted:#6b7280; --dim:#9ca3af;
+    --dev:#2d4edb; --mid:#7c3aed; --ops:#dc5a2b;
+    --pass:#059669; --crit:#dc2626;
+    --lane-ink:#ffffff;
+    --on-grad:#ffffff;
+    --glass:rgba(255,255,255,.6);
+    --glass-border:rgba(10,13,22,.14);
+    --body-strong:#374151;
+    --card-shadow:0 20px 48px -24px rgba(10,13,22,.14);
+    --header-bg:color-mix(in srgb,var(--bg) 72%,transparent);
+    --primary-shadow:0 8px 24px -10px rgba(220,90,43,.5);
+    --primary-shadow-hover:0 14px 32px -8px rgba(220,90,43,.55);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#ffffff; --dot:#e5e7eb; --surface:#ffffff; --surface-2:#fafafa; --line:#eaeaea;
+  --ink:#0a0d16; --muted:#6b7280; --dim:#9ca3af;
+  --dev:#2d4edb; --mid:#7c3aed; --ops:#dc5a2b;
+  --pass:#059669; --crit:#dc2626;
+  --lane-ink:#ffffff;
+  --on-grad:#ffffff;
+  --glass:rgba(255,255,255,.6);
+  --glass-border:rgba(10,13,22,.14);
+  --body-strong:#374151;
+  --card-shadow:0 20px 48px -24px rgba(10,13,22,.14);
+  --header-bg:color-mix(in srgb,var(--bg) 72%,transparent);
+  --primary-shadow:0 8px 24px -10px rgba(220,90,43,.5);
+  --primary-shadow-hover:0 14px 32px -8px rgba(220,90,43,.55);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{color-scheme:dark}
+html{transition:background .3s ease}
+body,header,.btn,.proj,.panel,.skill,.scan,.readout,.chips span,.tag,.theme-toggle,.theme-toggle button{transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:26px 26px;background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+a{color:inherit}
+a:focus-visible,button:focus-visible,.stage:focus-visible{outline:2px solid var(--dev);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* load-in: starts from a visible frame, only a short lift */
+@keyframes rise{from{transform:translateY(14px);opacity:.15}to{transform:none;opacity:1}}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--header-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.handle{font-family:var(--mono);font-size:14px;text-decoration:none;font-weight:500;display:flex;align-items:center;gap:10px}
+.handle svg{flex:none}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--ink)}
+.bar-right{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+
+/* theme toggle: segmented control */
+.theme-toggle{display:inline-flex;align-items:center;padding:3px;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.theme-toggle button{appearance:none;cursor:pointer;width:28px;height:28px;display:grid;place-items:center;border-radius:999px;color:var(--muted);background:transparent;border:0;padding:0;transition:color .2s,background .2s,box-shadow .2s}
+.theme-toggle button:hover{color:var(--ink)}
+.theme-toggle button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(10,13,22,.08),0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+.theme-toggle svg{width:15px;height:15px;display:block}
+@media (max-width:520px){.theme-toggle button{width:26px;height:26px}}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:48px;padding-block:72px 32px;align-items:center}
+.hero::before{content:"";position:absolute;top:-80px;left:-15%;right:-15%;height:560px;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 55% 60% at 18% 40%,color-mix(in srgb,var(--dev) 22%,transparent),transparent 70%),
+             radial-gradient(ellipse 55% 60% at 82% 55%,color-mix(in srgb,var(--ops) 20%,transparent),transparent 70%);
+  filter:blur(40px);opacity:.9}
+:root[data-theme="light"] .hero::before{opacity:.5}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .hero::before{opacity:.5}}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.03em;color:var(--muted);display:inline-flex;gap:10px;align-items:center;padding:6px 14px 6px 12px;border:1px solid var(--line);background:var(--surface-2);border-radius:999px;text-decoration:none;transition:border-color .2s,background .2s,transform .2s}
+.eyebrow:hover{border-color:var(--mid);background:var(--surface)}
+.eyebrow .live{flex:none}
+.eyebrow .arrow{color:var(--muted);transition:transform .2s,color .2s;font-family:var(--mono)}
+.eyebrow:hover .arrow{transform:translateX(2px);color:var(--ink)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--pass);position:relative;display:inline-block}
+.live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--pass);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.8);opacity:0}}
+h1{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(44px,6.6vw,88px);line-height:.95;letter-spacing:-.025em;margin:20px 0 20px;text-wrap:balance}
+.role{display:block;font-size:.52em;line-height:1.05;margin-top:.3em;font-stretch:118%;font-weight:800;letter-spacing:-.015em}
+.text-dev{color:var(--dev)}
+.text-ops{color:var(--ops)}
+.role-amp{color:var(--muted);font-weight:600}
+.lede{font-size:18px;max-width:32em;color:var(--body-strong);margin:0 0 28px}
+.lede b{color:var(--ink);font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:12px 20px;border-radius:999px;
+  text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);border-color:var(--mid);background:var(--surface-2)}
+.btn .arrow{display:inline-block;transition:transform .2s;font-family:var(--mono);font-weight:400}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn.primary{border:1px solid var(--ink);background:var(--ink);color:var(--bg);box-shadow:0 10px 28px -14px color-mix(in srgb,var(--ink) 60%,transparent)}
+.btn.primary:hover{background:var(--bg);color:var(--ink);box-shadow:0 14px 36px -12px color-mix(in srgb,var(--ink) 55%,transparent)}
+
+/* loop */
+.loop{position:relative;min-width:0}
+.loop svg{width:100%;height:auto;display:block;overflow:visible}
+.band{fill:none;stroke:url(#g);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.band-glow{fill:none;stroke:url(#g);stroke-width:30;opacity:.18;filter:blur(10px)}
+.lane{fill:none;stroke:var(--lane-ink);stroke-width:3.2;stroke-dasharray:14 11;stroke-linecap:round;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-50}}
+.stage{cursor:pointer;outline:none}
+.stage text{font:600 17px var(--body);fill:var(--dim);transition:fill .3s}
+.stage circle{fill:var(--bg);stroke:var(--dim);stroke-width:2;transition:all .3s}
+.stage.on text{fill:var(--ink)}
+.stage.on circle{fill:var(--ink);stroke:var(--ink)}
+.stage:hover text{fill:var(--ink)}
+.shield-ring{fill:none;stroke:var(--ops);stroke-width:2;transform-origin:300px 150px;animation:ring 2.6s ease-out infinite}
+.shield-ring.r2{animation-delay:1.3s}
+@keyframes ring{from{transform:scale(.7);opacity:.7}to{transform:scale(1.9);opacity:0}}
+.shield{transform-origin:300px 150px;animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(1)}}
+.check{stroke-dasharray:40;stroke-dashoffset:0;animation:tick 2.6s ease-in-out infinite}
+@keyframes tick{0%,8%{stroke-dashoffset:40}22%,100%{stroke-dashoffset:0}}
+
+.readout{margin:8px auto 0;max-width:520px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;min-height:84px}
+.readout .idx{font-family:var(--mono);font-size:12px;color:var(--muted);grid-row:span 2}
+.readout .nm{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:20px;line-height:1.2}
+.readout .tools{font-family:var(--mono);font-size:13px;color:var(--body-strong);min-width:0}
+.readout.swap .nm,.readout.swap .tools{animation:swap .35s ease}
+@keyframes swap{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding-block:96px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:30px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+h2{font-family:var(--display);font-stretch:122%;font-weight:800;font-size:clamp(32px,4.4vw,52px);letter-spacing:-.015em;margin:0;text-wrap:balance;line-height:1}
+
+/* gate demo */
+.gate{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.gate p{color:var(--body-strong);margin:0 0 14px;max-width:34em}
+.scan{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:13px;box-shadow:var(--card-shadow)}
+.scan-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.scan-head button{font:500 12px var(--mono);background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:5px 12px;cursor:pointer}
+.scan-head button:hover{border-color:var(--mid)}
+.stages{list-style:none;margin:0;padding:10px 0}
+.stages li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 16px;transition:opacity .3s,background .3s}
+.stages li .meta{color:var(--muted);font-size:12px;text-align:right}
+.ok .st{color:var(--pass)} .bad .st{color:var(--crit)}
+.stages li.pending{opacity:.28}
+.stages li.cur{background:var(--surface-2)}
+.stages li.cur .st{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.verdict{margin:6px 16px 16px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;transition:opacity .3s}
+
+/* experience */
+.role-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:26px;border-top:1px solid var(--line)}
+.when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.role-row h3{font-size:20px;margin:0;font-weight:700}
+.org{font-weight:600;margin:2px 0 12px}
+.role-row ul{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--body-strong)}
+.role-row li::marker{color:var(--ops)}
+.role-row p{margin:0;color:var(--muted)}
+.role-row a{color:var(--dev)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .3s,border-color .3s}
+.proj::before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.proj:hover{transform:translateY(-4px)}
+.proj:hover::before{opacity:1}
+.proj-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted);flex-wrap:wrap}
+.proj-top .phase{color:var(--ops)}
+.proj h3{font-family:var(--display);font-stretch:112%;font-weight:700;font-size:22px;line-height:1.2;margin:0}
+.proj p{margin:0;color:var(--muted)}
+.proj ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px;color:var(--body-strong)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--body-strong)}
+.tag.attck{background:color-mix(in srgb,var(--crit) 14%,transparent);border-color:transparent;color:var(--crit)}
+.repo{font-family:var(--mono);font-size:13px;color:var(--dev);text-decoration:none;overflow-wrap:anywhere}
+.repo:hover{text-decoration:underline}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.skill h3{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.skill h3 svg{width:16px;height:16px;flex:none;color:var(--mid)}
+.skill:nth-child(1) h3 svg{color:var(--ops)}
+.skill:nth-child(2) h3 svg{color:var(--dev)}
+.skill:nth-child(3) h3 svg{color:var(--crit)}
+.skill:nth-child(4) h3 svg{color:var(--mid)}
+.skill:nth-child(5) h3 svg{color:var(--pass)}
+.skill:nth-child(6) h3 svg{color:var(--dev)}
+.chips span svg{width:12px;height:12px;margin-right:5px;vertical-align:-1px;color:var(--muted)}
+.org-icon{width:14px;height:14px;vertical-align:-2px;margin-right:6px;color:var(--ops)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+
+/* bottom */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
+.panel h3{font-size:19px;margin:0 0 4px;font-weight:700}
+.panel .when{display:block;margin-bottom:12px}
+.panel ul{margin:0;padding-left:18px;color:var(--body-strong)}
+.contact{position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--dev) 22%,var(--surface)),color-mix(in srgb,var(--ops) 24%,var(--surface)))}
+.contact h3{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:28px;margin-bottom:8px}
+.contact p{margin:0 0 18px;color:var(--body-strong)}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:15px;margin-bottom:16px}
+.mail span{user-select:all;word-break:break-all}
+.mail button{font:500 12px var(--mono);background:var(--glass);color:var(--ink);border:1px solid var(--glass-border);border-radius:6px;padding:5px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mail button:hover{border-color:var(--mid)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+
+footer{padding-block:64px 40px;color:var(--dim);font-family:var(--mono);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero,.gate{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero{padding-block:48px 16px}
+  .projects,.duo,.skills{grid-template-columns:minmax(0,1fr)}
+  .role-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  section{padding-block:72px 0}
+}
+@media (max-width:520px){
+  nav{gap:14px}
+  .stage text{font-size:22px}
+  .stages li .meta{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="handle" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="url(#hg)"/><defs><linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#6f84f7"/><stop offset="1" stop-color="#f27c50"/></linearGradient></defs></svg>
+      <span>nguyenmanhdat<span class="grad-text">.sec</span></span></a>
+    <div class="bar-right">
+      <nav aria-label="Sections">
+        <a href="#gate">Pipeline</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="theme-toggle" role="radiogroup" aria-label="Theme">
+        <button type="button" data-theme-value="light" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <button type="button" data-theme-value="system" aria-label="System theme" title="System">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </button>
+        <button type="button" data-theme-value="dark" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <a class="eyebrow rise d1" href="#contact"><span class="live" aria-hidden="true"></span><span>Open to DevSecOps &amp; security roles · Ha Noi · UTC+07</span><span class="arrow" aria-hidden="true">→</span></a>
+      <h1 class="rise d2">Nguyen Manh Dat<span class="role"><span class="text-dev">DevSecOps</span> <span class="role-amp">&amp;</span> <span class="text-ops">Security Analyst</span></span></h1>
+      <p class="lede rise d3">Third-year IT student at PTIT and intern at VNPT Cyber Immunity. I put <b>security into every stage of the loop</b>: scanning code and images before release, shipping through GitOps, and writing the detection rules that watch it run.</p>
+      <div class="ctas rise d4">
+        <a class="btn primary" href="#projects">See projects <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/nguyenmanhdat006" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="loop rise d3">
+      <svg viewBox="-45 -15 695 330" role="img" aria-labelledby="loop-title">
+        <title id="loop-title">DevSecOps loop: plan, code, build, test, release, deploy, operate, monitor</title>
+        <defs>
+          <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="70" y1="0" x2="530" y2="0">
+            <stop offset="0" stop-color="#6f84f7"/><stop offset=".5" stop-color="#a68bd0"/><stop offset="1" stop-color="#f27c50"/>
+          </linearGradient>
+          <radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe2d4"/><stop offset="1" stop-color="#f27c50" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path class="band-glow" d="M300.0,150.0 L297.0,146.2 L294.0,142.5 L290.9,138.7 L287.9,135.0 L284.9,131.2 L281.8,127.5 L278.7,123.8 L275.6,120.1 L272.4,116.5 L269.2,112.8 L266.0,109.2 L262.7,105.6 L259.3,102.1 L256.0,98.6 L252.5,95.2 L249.0,91.8 L245.4,88.4 L241.8,85.2 L238.1,82.0 L234.3,78.9 L230.4,75.8 L226.5,72.9 L222.4,70.1 L218.3,67.4 L214.1,64.8 L209.8,62.3 L205.4,60.0 L200.9,57.9 L196.3,55.9 L191.6,54.2 L186.8,52.6 L181.9,51.3 L177.0,50.1 L172.0,49.3 L166.9,48.7 L161.7,48.4 L156.5,48.4 L151.2,48.7 L145.9,49.4 L140.7,50.4 L135.4,51.8 L130.1,53.6 L124.9,55.8 L119.7,58.3 L114.7,61.3 L109.7,64.8 L104.9,68.6 L100.3,72.9 L95.9,77.6 L91.8,82.6 L87.9,88.1 L84.3,94.0 L81.1,100.1 L78.3,106.6 L75.8,113.4 L73.7,120.4 L72.1,127.7 L70.9,135.0 L70.2,142.5 L70.0,150.0 L70.2,157.5 L70.9,165.0 L72.1,172.3 L73.7,179.6 L75.8,186.6 L78.3,193.4 L81.1,199.9 L84.3,206.0 L87.9,211.9 L91.8,217.4 L95.9,222.4 L100.3,227.1 L104.9,231.4 L109.7,235.2 L114.7,238.7 L119.7,241.7 L124.9,244.2 L130.1,246.4 L135.4,248.2 L140.7,249.6 L145.9,250.6 L151.2,251.3 L156.5,251.6 L161.7,251.6 L166.9,251.3 L172.0,250.7 L177.0,249.9 L181.9,248.7 L186.8,247.4 L191.6,245.8 L196.3,244.1 L200.9,242.1 L205.4,240.0 L209.8,237.7 L214.1,235.2 L218.3,232.6 L222.4,229.9 L226.5,227.1 L230.4,224.2 L234.3,221.1 L238.1,218.0 L241.8,214.8 L245.4,211.6 L249.0,208.2 L252.5,204.8 L256.0,201.4 L259.3,197.9 L262.7,194.4 L266.0,190.8 L269.2,187.2 L272.4,183.5 L275.6,179.9 L278.7,176.2 L281.8,172.5 L284.9,168.8 L287.9,165.0 L290.9,161.3 L294.0,157.5 L297.0,153.8 L300.0,150.0 L303.0,146.2 L306.0,142.5 L309.1,138.7 L312.1,135.0 L315.1,131.2 L318.2,127.5 L321.3,123.8 L324.4,120.1 L327.6,116.5 L330.8,112.8 L334.0,109.2 L337.3,105.6 L340.7,102.1 L344.0,98.6 L347.5,95.2 L351.0,91.8 L354.6,88.4 L358.2,85.2 L361.9,82.0 L365.7,78.9 L369.6,75.8 L373.5,72.9 L377.6,70.1 L381.7,67.4 L385.9,64.8 L390.2,62.3 L394.6,60.0 L399.1,57.9 L403.7,55.9 L408.4,54.2 L413.2,52.6 L418.1,51.3 L423.0,50.1 L428.0,49.3 L433.1,48.7 L438.3,48.4 L443.5,48.4 L448.8,48.7 L454.1,49.4 L459.3,50.4 L464.6,51.8 L469.9,53.6 L475.1,55.8 L480.3,58.3 L485.3,61.3 L490.3,64.8 L495.1,68.6 L499.7,72.9 L504.1,77.6 L508.2,82.6 L512.1,88.1 L515.7,94.0 L518.9,100.1 L521.7,106.6 L524.2,113.4 L526.3,120.4 L527.9,127.7 L529.1,135.0 L529.8,142.5 L530.0,150.0 L529.8,157.5 L529.1,165.0 L527.9,172.3 L526.3,179.6 L524.2,186.6 L521.7,193.4 L518.9,199.9 L515.7,206.0 L512.1,211.9 L508.2,217.4 L504.1,222.4 L499.7,227.1 L495.1,231.4 L490.3,235.2 L485.3,238.7 L480.3,241.7 L475.1,244.2 L469.9,246.4 L464.6,248.2 L459.3,249.6 L454.1,250.6 L448.8,251.3 L443.5,251.6 L438.3,251.6 L433.1,251.3 L428.0,250.7 L423.0,249.9 L418.1,248.7 L413.2,247.4 L408.4,245.8 L403.7,244.1 L399.1,242.1 L394.6,240.0 L390.2,237.7 L385.9,235.2 L381.7,232.6 L377.6,229.9 L373.5,227.1 L369.6,224.2 L365.7,221.1 L361.9,218.0 L358.2,214.8 L354.6,211.6 L351.0,208.2 L347.5,204.8 L344.0,201.4 L340.7,197.9 L337.3,194.4 L334.0,190.8 L330.8,187.2 L327.6,183.5 L324.4,179.9 L321.3,176.2 L318.2,172.5 L315.1,168.8 L312.1,165.0 L309.1,161.3 L306.0,157.5 L303.0,153.8 Z"/>
+        <path class="band" id="loopPath" d="M300.0,150.0 L297.0,146.2 L294.0,142.5 L290.9,138.7 L287.9,135.0 L284.9,131.2 L281.8,127.5 L278.7,123.8 L275.6,120.1 L272.4,116.5 L269.2,112.8 L266.0,109.2 L262.7,105.6 L259.3,102.1 L256.0,98.6 L252.5,95.2 L249.0,91.8 L245.4,88.4 L241.8,85.2 L238.1,82.0 L234.3,78.9 L230.4,75.8 L226.5,72.9 L222.4,70.1 L218.3,67.4 L214.1,64.8 L209.8,62.3 L205.4,60.0 L200.9,57.9 L196.3,55.9 L191.6,54.2 L186.8,52.6 L181.9,51.3 L177.0,50.1 L172.0,49.3 L166.9,48.7 L161.7,48.4 L156.5,48.4 L151.2,48.7 L145.9,49.4 L140.7,50.4 L135.4,51.8 L130.1,53.6 L124.9,55.8 L119.7,58.3 L114.7,61.3 L109.7,64.8 L104.9,68.6 L100.3,72.9 L95.9,77.6 L91.8,82.6 L87.9,88.1 L84.3,94.0 L81.1,100.1 L78.3,106.6 L75.8,113.4 L73.7,120.4 L72.1,127.7 L70.9,135.0 L70.2,142.5 L70.0,150.0 L70.2,157.5 L70.9,165.0 L72.1,172.3 L73.7,179.6 L75.8,186.6 L78.3,193.4 L81.1,199.9 L84.3,206.0 L87.9,211.9 L91.8,217.4 L95.9,222.4 L100.3,227.1 L104.9,231.4 L109.7,235.2 L114.7,238.7 L119.7,241.7 L124.9,244.2 L130.1,246.4 L135.4,248.2 L140.7,249.6 L145.9,250.6 L151.2,251.3 L156.5,251.6 L161.7,251.6 L166.9,251.3 L172.0,250.7 L177.0,249.9 L181.9,248.7 L186.8,247.4 L191.6,245.8 L196.3,244.1 L200.9,242.1 L205.4,240.0 L209.8,237.7 L214.1,235.2 L218.3,232.6 L222.4,229.9 L226.5,227.1 L230.4,224.2 L234.3,221.1 L238.1,218.0 L241.8,214.8 L245.4,211.6 L249.0,208.2 L252.5,204.8 L256.0,201.4 L259.3,197.9 L262.7,194.4 L266.0,190.8 L269.2,187.2 L272.4,183.5 L275.6,179.9 L278.7,176.2 L281.8,172.5 L284.9,168.8 L287.9,165.0 L290.9,161.3 L294.0,157.5 L297.0,153.8 L300.0,150.0 L303.0,146.2 L306.0,142.5 L309.1,138.7 L312.1,135.0 L315.1,131.2 L318.2,127.5 L321.3,123.8 L324.4,120.1 L327.6,116.5 L330.8,112.8 L334.0,109.2 L337.3,105.6 L340.7,102.1 L344.0,98.6 L347.5,95.2 L351.0,91.8 L354.6,88.4 L358.2,85.2 L361.9,82.0 L365.7,78.9 L369.6,75.8 L373.5,72.9 L377.6,70.1 L381.7,67.4 L385.9,64.8 L390.2,62.3 L394.6,60.0 L399.1,57.9 L403.7,55.9 L408.4,54.2 L413.2,52.6 L418.1,51.3 L423.0,50.1 L428.0,49.3 L433.1,48.7 L438.3,48.4 L443.5,48.4 L448.8,48.7 L454.1,49.4 L459.3,50.4 L464.6,51.8 L469.9,53.6 L475.1,55.8 L480.3,58.3 L485.3,61.3 L490.3,64.8 L495.1,68.6 L499.7,72.9 L504.1,77.6 L508.2,82.6 L512.1,88.1 L515.7,94.0 L518.9,100.1 L521.7,106.6 L524.2,113.4 L526.3,120.4 L527.9,127.7 L529.1,135.0 L529.8,142.5 L530.0,150.0 L529.8,157.5 L529.1,165.0 L527.9,172.3 L526.3,179.6 L524.2,186.6 L521.7,193.4 L518.9,199.9 L515.7,206.0 L512.1,211.9 L508.2,217.4 L504.1,222.4 L499.7,227.1 L495.1,231.4 L490.3,235.2 L485.3,238.7 L480.3,241.7 L475.1,244.2 L469.9,246.4 L464.6,248.2 L459.3,249.6 L454.1,250.6 L448.8,251.3 L443.5,251.6 L438.3,251.6 L433.1,251.3 L428.0,250.7 L423.0,249.9 L418.1,248.7 L413.2,247.4 L408.4,245.8 L403.7,244.1 L399.1,242.1 L394.6,240.0 L390.2,237.7 L385.9,235.2 L381.7,232.6 L377.6,229.9 L373.5,227.1 L369.6,224.2 L365.7,221.1 L361.9,218.0 L358.2,214.8 L354.6,211.6 L351.0,208.2 L347.5,204.8 L344.0,201.4 L340.7,197.9 L337.3,194.4 L334.0,190.8 L330.8,187.2 L327.6,183.5 L324.4,179.9 L321.3,176.2 L318.2,172.5 L315.1,168.8 L312.1,165.0 L309.1,161.3 L306.0,157.5 L303.0,153.8 Z"/>
+        <path class="lane" d="M300.0,150.0 L297.0,146.2 L294.0,142.5 L290.9,138.7 L287.9,135.0 L284.9,131.2 L281.8,127.5 L278.7,123.8 L275.6,120.1 L272.4,116.5 L269.2,112.8 L266.0,109.2 L262.7,105.6 L259.3,102.1 L256.0,98.6 L252.5,95.2 L249.0,91.8 L245.4,88.4 L241.8,85.2 L238.1,82.0 L234.3,78.9 L230.4,75.8 L226.5,72.9 L222.4,70.1 L218.3,67.4 L214.1,64.8 L209.8,62.3 L205.4,60.0 L200.9,57.9 L196.3,55.9 L191.6,54.2 L186.8,52.6 L181.9,51.3 L177.0,50.1 L172.0,49.3 L166.9,48.7 L161.7,48.4 L156.5,48.4 L151.2,48.7 L145.9,49.4 L140.7,50.4 L135.4,51.8 L130.1,53.6 L124.9,55.8 L119.7,58.3 L114.7,61.3 L109.7,64.8 L104.9,68.6 L100.3,72.9 L95.9,77.6 L91.8,82.6 L87.9,88.1 L84.3,94.0 L81.1,100.1 L78.3,106.6 L75.8,113.4 L73.7,120.4 L72.1,127.7 L70.9,135.0 L70.2,142.5 L70.0,150.0 L70.2,157.5 L70.9,165.0 L72.1,172.3 L73.7,179.6 L75.8,186.6 L78.3,193.4 L81.1,199.9 L84.3,206.0 L87.9,211.9 L91.8,217.4 L95.9,222.4 L100.3,227.1 L104.9,231.4 L109.7,235.2 L114.7,238.7 L119.7,241.7 L124.9,244.2 L130.1,246.4 L135.4,248.2 L140.7,249.6 L145.9,250.6 L151.2,251.3 L156.5,251.6 L161.7,251.6 L166.9,251.3 L172.0,250.7 L177.0,249.9 L181.9,248.7 L186.8,247.4 L191.6,245.8 L196.3,244.1 L200.9,242.1 L205.4,240.0 L209.8,237.7 L214.1,235.2 L218.3,232.6 L222.4,229.9 L226.5,227.1 L230.4,224.2 L234.3,221.1 L238.1,218.0 L241.8,214.8 L245.4,211.6 L249.0,208.2 L252.5,204.8 L256.0,201.4 L259.3,197.9 L262.7,194.4 L266.0,190.8 L269.2,187.2 L272.4,183.5 L275.6,179.9 L278.7,176.2 L281.8,172.5 L284.9,168.8 L287.9,165.0 L290.9,161.3 L294.0,157.5 L297.0,153.8 L300.0,150.0 L303.0,146.2 L306.0,142.5 L309.1,138.7 L312.1,135.0 L315.1,131.2 L318.2,127.5 L321.3,123.8 L324.4,120.1 L327.6,116.5 L330.8,112.8 L334.0,109.2 L337.3,105.6 L340.7,102.1 L344.0,98.6 L347.5,95.2 L351.0,91.8 L354.6,88.4 L358.2,85.2 L361.9,82.0 L365.7,78.9 L369.6,75.8 L373.5,72.9 L377.6,70.1 L381.7,67.4 L385.9,64.8 L390.2,62.3 L394.6,60.0 L399.1,57.9 L403.7,55.9 L408.4,54.2 L413.2,52.6 L418.1,51.3 L423.0,50.1 L428.0,49.3 L433.1,48.7 L438.3,48.4 L443.5,48.4 L448.8,48.7 L454.1,49.4 L459.3,50.4 L464.6,51.8 L469.9,53.6 L475.1,55.8 L480.3,58.3 L485.3,61.3 L490.3,64.8 L495.1,68.6 L499.7,72.9 L504.1,77.6 L508.2,82.6 L512.1,88.1 L515.7,94.0 L518.9,100.1 L521.7,106.6 L524.2,113.4 L526.3,120.4 L527.9,127.7 L529.1,135.0 L529.8,142.5 L530.0,150.0 L529.8,157.5 L529.1,165.0 L527.9,172.3 L526.3,179.6 L524.2,186.6 L521.7,193.4 L518.9,199.9 L515.7,206.0 L512.1,211.9 L508.2,217.4 L504.1,222.4 L499.7,227.1 L495.1,231.4 L490.3,235.2 L485.3,238.7 L480.3,241.7 L475.1,244.2 L469.9,246.4 L464.6,248.2 L459.3,249.6 L454.1,250.6 L448.8,251.3 L443.5,251.6 L438.3,251.6 L433.1,251.3 L428.0,250.7 L423.0,249.9 L418.1,248.7 L413.2,247.4 L408.4,245.8 L403.7,244.1 L399.1,242.1 L394.6,240.0 L390.2,237.7 L385.9,235.2 L381.7,232.6 L377.6,229.9 L373.5,227.1 L369.6,224.2 L365.7,221.1 L361.9,218.0 L358.2,214.8 L354.6,211.6 L351.0,208.2 L347.5,204.8 L344.0,201.4 L340.7,197.9 L337.3,194.4 L334.0,190.8 L330.8,187.2 L327.6,183.5 L324.4,179.9 L321.3,176.2 L318.2,172.5 L315.1,168.8 L312.1,165.0 L309.1,161.3 L306.0,157.5 L303.0,153.8 Z"/>
+        <g id="stageLayer"></g>
+        <g id="trail"></g>
+        <circle id="spark" r="17" fill="url(#spark)"/>
+        <circle class="shield-ring" cx="300" cy="150" r="28"/>
+        <circle class="shield-ring r2" cx="300" cy="150" r="28"/>
+        <g class="shield">
+          <path d="M300 118 274 128v18c0 17 11 30 26 36 15-6 26-19 26-36v-18z" fill="#f27c50"/>
+          <path class="check" d="M288 150l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="readout" id="readout" aria-live="polite">
+        <span class="idx" id="ro-idx">04 / 08</span>
+        <span class="nm" id="ro-nm">Test</span>
+        <span class="tools" id="ro-tools">SonarQube SAST · Trivy image scan · npm audit</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="gate" aria-labelledby="h-gate">
+    <div class="gate">
+      <div>
+        <span class="kicker">Phần 01 · release stage</span>
+        <h2 id="h-gate">A pipeline that says <span class="text-ops">no</span></h2>
+        <p style="margin-top:16px">At VNPT Cyber Immunity I wired SonarQube and Trivy into Jenkins so every build is scanned for code smells, vulnerable dependencies and image CVEs.</p>
+        <p>If anything HIGH or CRITICAL turns up, the security gate fails the build and ArgoCD never syncs it to the cluster. Press <b>Run pipeline</b> to watch it happen.</p>
+      </div>
+      <div class="scan" aria-label="Example security pipeline run">
+        <div class="scan-head"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>jenkins · cluster_k8s_argocd #42</span><button type="button" id="rerun">Run pipeline</button></div>
+        <ol class="stages" id="stages">
+          <li class="ok"><span class="st">✓</span><span>checkout · gitlab</span><span class="meta">4s</span></li>
+          <li class="ok"><span class="st">✓</span><span>sonarqube · SAST</span><span class="meta">0 blockers</span></li>
+          <li class="ok"><span class="st">✓</span><span>npm audit · deps</span><span class="meta">0 critical</span></li>
+          <li class="ok"><span class="st">✓</span><span>docker build · multi-stage</span><span class="meta">48s</span></li>
+          <li class="bad"><span class="st">✕</span><span>trivy image</span><span class="meta">1 CRITICAL · 2 HIGH</span></li>
+          <li class="bad"><span class="st">■</span><span>security gate</span><span class="meta">deploy blocked</span></li>
+        </ol>
+        <div class="verdict" id="verdict"><span>Gate: FAIL</span><span>argocd sync skipped</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <div class="sec-head"><div><span class="kicker">Phần 02 · 2025 → now</span><h2 id="h-exp">Experience</h2></div></div>
+    <article class="role-row">
+      <div class="when">01/2026 — present</div>
+      <div>
+        <h3>DevSecOps Intern</h3>
+        <div class="org grad-text"><svg class="org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>VNPT Cyber Immunity</div>
+        <ul>
+          <li>Integrated Trivy and SonarQube into CI to scan container images and dependencies; builds fail automatically on HIGH/CRITICAL findings.</li>
+          <li>Built centralized logging with ELK/EVK for HAProxy and PostgreSQL clusters; wrote Grok filters to parse logs and track sensitive database operations.</li>
+          <li>Exploited SQL Injection, XSS, CSRF and Brute Force on DVWA, then wrote detection rules for each on the monitoring stack.</li>
+          <li>Deployed PostgreSQL HA (Patroni + etcd + HAProxy) on 3 VMware nodes with ~10 s automatic failover, fully configured by Ansible.</li>
+          <li>Set up a self-hosted GitLab, CI with Jenkins, and GitOps CD with ArgoCD deploying to Kubernetes.</li>
+          <li>Ran Zabbix for infrastructure monitoring with resource-threshold alerts.</li>
+          <li>Containerized a FastAPI service on Ubuntu with multi-stage Dockerfiles to shrink the image attack surface.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="role-row">
+      <div class="when">12/2025 — 03/2026</div>
+      <div>
+        <h3>International student exchange</h3>
+        <div class="org grad-text"><svg class="org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L2 9l10 6 10-6-10-6z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>PTIT × Fukuoka Institute of Technology</div>
+        <p>Project: sensor measurement monitoring. <a href="https://drive.google.com/file/d/12FEfUuyruwVfEJGJcpBn-UUl-G0b71od/view?usp=sharing" target="_blank" rel="noopener">View certificate</a></p>
+      </div>
+    </article>
+    <article class="role-row">
+      <div class="when">02/2025 — 09/2025</div>
+      <div>
+        <h3>Intern, Digital Technology Department</h3>
+        <div class="org grad-text"><svg class="org-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>Research Institute of Posts and Telecommunications</div>
+        <p>Developed an Odoo ERP module for a document management project.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <div class="sec-head"><div><span class="kicker">Phần 03 · 4 builds · 2026</span><h2 id="h-proj">Projects</h2></div></div>
+    <div class="projects">
+      <article class="proj">
+        <div class="proj-top"><span>07/2026</span><span class="phase">Build → Deploy</span></div>
+        <h3>GitOps CI/CD pipeline with a security gate</h3>
+        <p>End-to-end pipeline on VMware: Jenkins pulls from GitLab, SonarQube runs SAST, Trivy scans the image, and ArgoCD syncs manifests from Git to Kubernetes.</p>
+        <ul>
+          <li>Security gate blocks deploys on serious vulnerabilities</li>
+          <li>Build and push Docker images, auto-sync with ArgoCD</li>
+        </ul>
+        <div class="tags"><span class="tag">Jenkins</span><span class="tag">GitLab</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">ArgoCD</span><span class="tag">Kubernetes</span></div>
+        <a class="repo" href="https://github.com/nguyenmanhdat006/cluster_k8s_argocd" target="_blank" rel="noopener">github.com/nguyenmanhdat006/cluster_k8s_argocd →</a>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><span>06/2026</span><span class="phase">Monitor</span></div>
+        <h3>Web attack monitoring and alerting</h3>
+        <p>A security monitoring stack for a web app: collects and normalizes attack logs, runs detection rules, and alerts in real time.</p>
+        <ul>
+          <li>Apache, PHP and syslog from DVWA normalized to ECS (decoded payloads, enriched source IP)</li>
+          <li>Brute Force: 16 failed logins in 2 s from one IP; SQLi: UNION SELECT, OR 1=1, comment injection</li>
+          <li>Telegram alerts with attack type, IP, endpoint and time, in under a minute</li>
+          <li>Validated with sqlmap and Burp Suite</li>
+        </ul>
+        <div class="tags"><span class="tag attck">T1110</span><span class="tag attck">T1190</span><span class="tag">Elasticsearch</span><span class="tag">Vector</span><span class="tag">Kibana</span><span class="tag">Telegram Bot API</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><span>05/2026</span><span class="phase">Operate → Monitor</span></div>
+        <h3>Centralized logging and database audit</h3>
+        <p>Collects and visualizes logs from an HAProxy load balancer and a PostgreSQL HA cluster to support operations and trace sensitive database activity.</p>
+        <ul>
+          <li>Grok parsing: HAProxy client_ip, backend, status, response time; PostgreSQL user, database, severity, query</li>
+          <li>Audit of CREATE/DROP TABLE, DELETE, GRANT and failed logins</li>
+          <li>Slow-query detection to catch DoS-by-heavy-query early</li>
+        </ul>
+        <div class="tags"><span class="tag">Elasticsearch</span><span class="tag">Logstash</span><span class="tag">Kibana</span><span class="tag">Filebeat</span><span class="tag">Grok</span></div>
+      </article>
+      <article class="proj">
+        <div class="proj-top"><span>04 — 05/2026</span><span class="phase">Operate</span></div>
+        <h3>PostgreSQL high availability with Ansible</h3>
+        <p>A PostgreSQL cluster that survives node failure: Patroni and etcd manage state, HAProxy routes connections to the current primary.</p>
+        <ul>
+          <li>3 nodes, automatic failover in about 10 seconds</li>
+          <li>Install and configuration fully automated with Ansible</li>
+        </ul>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Patroni</span><span class="tag">etcd</span><span class="tag">HAProxy</span><span class="tag">Ansible</span></div>
+        <a class="repo" href="https://github.com/nguyenmanhdat006/ansible-ha-postgres" target="_blank" rel="noopener">github.com/nguyenmanhdat006/ansible-ha-postgres →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <div class="sec-head"><div><span class="kicker">Phần 04 · toolbox</span><h2 id="h-skills">Skills</h2></div></div>
+    <div class="skills">
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.771-8-12.356-8-5.096 0-5.096 8 0 8 5.095 0 7.771-8 12.356-8z"/></svg>DevSecOps &amp; automation</h3><div class="chips"><span>Jenkins</span><span>SonarQube</span><span>Trivy</span><span>npm audit</span><span>ArgoCD</span><span>Ansible</span><span>Git</span><span>GitLab</span></div></div>
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>SIEM &amp; logging</h3><div class="chips"><span>Elastic Stack</span><span>Vector</span><span>Filebeat</span><span>Grok</span><span>Zabbix</span><span>Suricata</span></div></div>
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Web app security</h3><div class="chips"><span>SQL Injection</span><span>XSS</span><span>CSRF</span><span>Brute Force</span><span>DoS/DDoS</span><span>Burp Suite</span><span>sqlmap</span><span>MITRE ATT&amp;CK</span></div></div>
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Containers &amp; platform</h3><div class="chips"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>HAProxy</span><span>VMware</span><span>PostgreSQL HA</span></div></div>
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>Linux</h3><div class="chips"><span>Administration</span><span>Permissions</span><span>Processes</span><span>Bash</span><span>systemd</span></div></div>
+      <div class="skill"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Networking &amp; Zero Trust</h3><div class="chips"><span>OSI</span><span>TCP/IP</span><span>TLS / mTLS</span><span>Zero Trust</span><span>DNS</span><span>HTTP/S</span></div></div>
+    </div>
+  </section>
+
+  <section aria-label="Education and contact">
+    <div class="duo">
+      <div class="panel">
+        <span class="kicker">Education</span>
+        <h3>Posts and Telecommunications Institute of Technology</h3>
+        <span class="when">2024 — 2028 · Information Technology</span>
+        <ul><li>GPA 3.32</li><li>One semester merit scholarship</li></ul>
+      </div>
+      <div class="panel contact" id="contact">
+        <h3>Let's talk</h3>
+        <p>Looking for DevSecOps, SOC or security engineering internships and junior roles.</p>
+        <div class="mail"><span id="email">manhdatvbhp@gmail.com</span><button type="button" id="copy">Copy</button></div>
+        <div class="links"><a href="mailto:manhdatvbhp@gmail.com">Email me →</a><a href="https://github.com/nguyenmanhdat006" target="_blank" rel="noopener">GitHub →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Nguyen Manh Dat</span><span>plan → code → build → test → release → deploy → operate → monitor ↺</span></footer>
+</main>
+
+<script>
+(function(){
+  // theme switcher: light / system / dark, persisted in localStorage
+  var THEME_KEY='theme';
+  var root=document.documentElement;
+  var btns=document.querySelectorAll('.theme-toggle button');
+  function readTheme(){try{return localStorage.getItem(THEME_KEY)||'system'}catch(e){return 'system'}}
+  function applyTheme(v){
+    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v)}else{root.removeAttribute('data-theme')}
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeValue===v?'true':'false')});
+    try{localStorage.setItem(THEME_KEY,v)}catch(e){}
+  }
+  applyTheme(readTheme());
+  btns.forEach(function(b){b.addEventListener('click',function(){applyTheme(b.dataset.themeValue)})});
+
+  var STAGES=[{"n": "Plan", "f": 0.0959, "x": 209.8, "y": 62.3, "lx": 200, "ly": 10}, {"n": "Code", "f": 0.25, "x": 70.0, "y": 150.0, "lx": 2, "ly": 150.0}, {"n": "Build", "f": 0.4041, "x": 209.8, "y": 237.7, "lx": 200, "ly": 290}, {"n": "Test", "f": 0.4744, "x": 278.7, "y": 176.2, "lx": 300, "ly": 226}, {"n": "Release", "f": 0.5256, "x": 321.3, "y": 123.8, "lx": 300, "ly": 72}, {"n": "Deploy", "f": 0.5959, "x": 390.2, "y": 62.3, "lx": 400, "ly": 10}, {"n": "Operate", "f": 0.75, "x": 530.0, "y": 150.0, "lx": 592, "ly": 150.0}, {"n": "Monitor", "f": 0.9041, "x": 390.2, "y": 237.7, "lx": 400, "ly": 290}];
+  var TOOLS={
+    Plan:"GitLab issues · Git branching",
+    Code:"Git · GitLab · FastAPI",
+    Build:"Jenkins · Docker multi-stage",
+    Test:"SonarQube SAST · Trivy image scan · npm audit",
+    Release:"Security gate · blocks HIGH/CRITICAL",
+    Deploy:"ArgoCD GitOps · Kubernetes",
+    Operate:"Ansible · HAProxy · Patroni + etcd",
+    Monitor:"Elastic · Vector · Zabbix · Telegram alerts"
+  };
+  var NS="http://www.w3.org/2000/svg";
+  var layer=document.getElementById('stageLayer'), path=document.getElementById('loopPath'), spark=document.getElementById('spark');
+  var total=path.getTotalLength(), els=[];
+  STAGES.forEach(function(s,i){
+    var g=document.createElementNS(NS,'g'); g.setAttribute('class','stage'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
+    g.setAttribute('aria-label',s.n);
+    var c=document.createElementNS(NS,'circle'); c.setAttribute('cx',s.x); c.setAttribute('cy',s.y); c.setAttribute('r',4.5);
+    var t=document.createElementNS(NS,'text'); t.setAttribute('x',s.lx); t.setAttribute('y',s.ly); t.setAttribute('text-anchor','middle'); t.setAttribute('dominant-baseline','middle'); t.textContent=s.n;
+    g.appendChild(c); g.appendChild(t); layer.appendChild(g); els.push(g);
+    function go(){ jump(i) }
+    g.addEventListener('click',go); g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+  });
+
+  var ro=document.getElementById('readout'), roI=document.getElementById('ro-idx'), roN=document.getElementById('ro-nm'), roT=document.getElementById('ro-tools');
+  var cur=-1;
+  function setStage(i){
+    if(i===cur)return; cur=i;
+    els.forEach(function(e,k){e.classList.toggle('on',k===i)});
+    roI.textContent=String(i+1).padStart(2,'0')+' / 08'; roN.textContent=STAGES[i].n; roT.textContent=TOOLS[STAGES[i].n];
+    ro.classList.remove('swap'); void ro.offsetWidth; ro.classList.add('swap');
+  }
+  function stageAt(f){
+    var best=0,bd=9;
+    STAGES.forEach(function(s,i){var d=Math.abs(f-s.f); d=Math.min(d,1-d); if(d<bd){bd=d;best=i}});
+    return best;
+  }
+  var trailG=document.getElementById('trail'), trail=[];
+  for(var k=0;k<14;k++){var tc=document.createElementNS(NS,'circle'); tc.setAttribute('r',(6-k*0.35).toFixed(2)); tc.setAttribute('fill','#fff'); tc.setAttribute('opacity',(0.55*(1-k/14)).toFixed(2)); trailG.appendChild(tc); trail.push(tc);}
+  function pt(f){return path.getPointAtLength(((f%1)+1)%1*total)}
+  function place(f){ var p=pt(f); spark.setAttribute('cx',p.x); spark.setAttribute('cy',p.y);
+    trail.forEach(function(tc,k){var q=pt(f-(k+1)*0.0045); tc.setAttribute('cx',q.x); tc.setAttribute('cy',q.y)}); }
+
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PERIOD=12000, frac=STAGES[3].f, last=null, holdUntil=0;
+  place(frac); setStage(3);
+  function tick(ts){
+    if(last===null)last=ts;
+    var dt=ts-last; last=ts;
+    if(ts>holdUntil){ frac=(frac+dt/PERIOD)%1; place(frac); setStage(stageAt(frac)); }
+    requestAnimationFrame(tick);
+  }
+  function jump(i){ frac=STAGES[i].f; place(frac); setStage(i); holdUntil=performance.now()+(reduce?1e12:3500); }
+  if(!reduce) requestAnimationFrame(tick);
+
+  // pipeline demo
+  var items=[].slice.call(document.querySelectorAll('#stages li')), verdict=document.getElementById('verdict'), running=false;
+  document.getElementById('rerun').addEventListener('click',function(){
+    if(running)return; running=true; var btn=this; btn.textContent='Running…';
+    items.forEach(function(li){li.classList.add('pending');li.classList.remove('cur')}); verdict.style.opacity=.15;
+    var step=reduce?0:650;
+    items.forEach(function(li,i){
+      setTimeout(function(){ li.classList.add('cur'); li.classList.remove('pending'); },step*i+ (reduce?0:100));
+      setTimeout(function(){ li.classList.remove('cur'); if(i===items.length-1){verdict.style.opacity=1;running=false;btn.textContent='Run pipeline'} },step*(i+1));
+    });
+  });
+
+  var copy=document.getElementById('copy');
+  copy.addEventListener('click',function(){
+    var el=document.getElementById('email');
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected'}
+    try{navigator.clipboard.writeText(el.textContent).then(function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy'},1600)},sel)}catch(e){sel()}
+  });
+})();
+</script>
+</body>
+</html>
